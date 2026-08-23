@@ -1,0 +1,75 @@
+{
+  "name": "pes",
+  "version": "1.0.0",
+  "description": "نظام كاشير احترافي - Electron + Vite + Supabase",
+  "main": "electron/main.js",
+  "author": "POS System",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "electron:dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env NODE_ENV=development electron .\"",
+    "dist": "npm run build && electron-builder",
+    "postinstall": "electron-rebuild -f -w better-sqlite3,@node-escpos/usb-adapter,@node-escpos/serialport-adapter"
+  },
+  "dependencies": {
+    "@node-escpos/core": "^0.6.0",
+    "@node-escpos/network-adapter": "^0.0.1",
+    "@node-escpos/serialport-adapter": "^1.0.0",
+    "@node-escpos/usb-adapter": "^0.3.1",
+    "@supabase/supabase-js": "^2.45.4",
+    "better-sqlite3": "^11.3.0",
+    "iconv-lite": "^0.6.3",
+    "serialport": "^12.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.1",
+    "concurrently": "^9.0.1",
+    "cross-env": "^7.0.3",
+    "electron": "^32.1.2",
+    "electron-builder": "^25.0.5",
+    "vite": "^5.4.6",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.rashed.systems.pos",
+    "productName": "الراشد للأنظمة",
+    "executableName": "RashedSystems",
+    "icon": "build/icon.ico",
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "الراشد للأنظمة"
+    },
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/**",
+      "**/node_modules/@node-escpos/usb-adapter/**",
+      "**/node_modules/@node-escpos/serialport-adapter/**",
+      "**/node_modules/serialport/**"
+    ]
+  }
+}

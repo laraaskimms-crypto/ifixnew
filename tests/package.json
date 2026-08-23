@@ -1,0 +1,4 @@
+{
+  "main": "electron-test-main.cjs",
+  "name": "pes"
+}
